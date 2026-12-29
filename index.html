@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -648,8 +648,6 @@ footer {
 
       <div class="price">£9.99 <span style="font-size:17px">per plate</span></div>
 
-      <div class="offer-note">Special offer: 2 plates for £18</div>
-
       <p>Enjoy delicious Nigerian Jollof Rice served with
          one medium chicken drumstick.</p>
 
@@ -675,7 +673,7 @@ footer {
 
         <p style="color:var(--cream);margin-bottom:12px">
           Estimated total:
-          <strong id="jollofTotal" style="color:var(--gold)">£18.00</strong>
+          <strong id="jollofTotal" style="color:var(--gold)">£19.98</strong>
         </p>
 
         <button class="whatsapp-button" type="button" onclick="orderJollof()">
@@ -984,7 +982,6 @@ footer {
 const whatsappNumber = "447492986692";
 
 const standardPrice = 9.99;
-const twoPlateOffer = 18.00;
 
 function openWhatsApp(message) {
   const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
@@ -992,7 +989,6 @@ function openWhatsApp(message) {
 }
 
 function calculateJollofTotal(quantity) {
-  if (quantity === 2) return twoPlateOffer;
   return quantity * standardPrice;
 }
 
@@ -1005,15 +1001,12 @@ function orderJollof() {
   }
 
   const total = calculateJollofTotal(quantity).toFixed(2);
-  const unitPrice = quantity === 2
-    ? "£9.00 each under the 2-plate offer"
-    : "£9.99";
 
   const message =
     "Hello Delight African Kitchen,\n\n" +
     "I would like to order the Jollof Rice and Chicken promotion.\n\n" +
     "Quantity: " + quantity + " plates\n" +
-    "Price: " + unitPrice + "\n" +
+    "Price: £9.99 per plate\n" +
     "Estimated total: £" + total + "\n\n" +
     "Please confirm availability and collection or delivery arrangements.";
 
@@ -1156,3 +1149,4 @@ document.getElementById("year").textContent =
 
 </body>
 </html>
+```
