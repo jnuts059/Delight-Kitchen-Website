@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delight African Kitchen</title>
+<meta name="description" content="Delicious homemade Nigerian meals. Order from Delight African Kitchen on WhatsApp.">
+
+<style>
+:root {
+  --black:#11100e;
+  --dark:#201d18;
+  --gold:#f4c21b;
+  --red:#c92720;
+  --cream:#fff8e9;
+  --muted:#c9c0ad;
+}
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:var(--black);
+  color:var(--cream);
+}
+
+a { text-decoration:none; }
+
+.container {
+  width:min(1150px,92%);
+  margin:auto;
+}
+
+header {
+  background:#090908;
+  border-bottom:1px solid #39332a;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+nav {
+  min-height:80px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.logo {
+  font-size:25px;
+  font-weight:900;
+  color:var(--gold);
+}
+
+.logo span {
+  display:block;
+  font-size:11px;
+  color:white;
+  letter-spacing:3px;
+}
+
+.navlinks {
+  display:flex;
+  gap:25px;
+}
+
+.navlinks a {
+  color:white;
+  font-size:14px;
+}
+
+.navlinks a:hover { color:var(--gold); }
+
+.button {
+  display:inline-block;
+  padding:14px 22px;
+  border-radius:30px;
+  font-weight:bold;
+  text-align:center;
+}
+
+.gold-button {
+  background:var(--gold);
+  color:#17130a;
+}
+
+.red-button {
+  background:var(--red);
+  color:white;
+}
+
+.hero {
+  padding:75px 0;
+  background:
+    radial-gradient(circle at 80% 30%,#3b1b13,transparent 40%),
+    linear-gradient(120deg,#11100e,#211b13);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+}
+
+.tagline {
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:3px;
+  font-size:13px;
+}
+
+h1 {
+  font-size:clamp(45px,6vw,75px);
+  line-height:1;
+  margin:20px 0;
+}
+
+h1 span { color:var(--gold); }
+
+.hero p {
+  color:var(--muted);
+  font-size:17px;
+  line-height:1.8;
+}
+
+.hero-image img {
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 15px 45px #0009;
+}
+
+section { padding:75px 0; }
+
+.heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.heading h2 {
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.heading p { color:var(--muted); }
+
+.promotion {
+  background:linear-gradient(120deg,#251c11,#361711);
+  border:1px solid #8e6918;
+  border-radius:22px;
+  padding:35px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+
+.promotion h2 {
+  font-size:32px;
+  margin:10px 0;
+}
+
+.promotion p { color:var(--muted); }
+
+.price {
+  font-size:65px;
+  font-weight:900;
+  color:var(--gold);
+  white-space:nowrap;
+}
+
+.price small {
+  display:block;
+  font-size:13px;
+  text-align:center;
+  color:white;
+}
+
+.menu-section {
+  background:#1b1915;
+}
+
+.menu-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.menu-card {
+  background:#29251e;
+  padding:25px;
+  border:1px solid #454033;
+  border-radius:15px;
+  transition:.25s;
+}
+
+.menu-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+}
+
+.menu-card .icon {
+  color:var(--gold);
+  font-size:30px;
+}
+
+.menu-card h3 { margin-bottom:8px; }
+
+.menu-card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.6;
+}
+
+.price-notice {
+  margin-top:25px;
+  padding:18px;
+  border-left:4px solid var(--red);
+  background:#29251e;
+  color:var(--muted);
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.about-art {
+  background:linear-gradient(135deg,#34240d,#491c16);
+  min-height:300px;
+  border-radius:20px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:30px;
+  border:1px solid #775b20;
+}
+
+.about-art strong {
+  font-size:32px;
+  color:var(--gold);
+}
+
+.about-copy h2 { font-size:38px; }
+
+.about-copy p {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.contact {
+  background:linear-gradient(120deg,#9f1b17,#c92720);
+  text-align:center;
+}
+
+.contact h2 { font-size:38px; }
+
+.contact p {
+  color:#ffe5dc;
+  line-height:1.8;
+}
+
+.contact .button {
+  background:var(--cream);
+  color:#241710;
+  margin-top:15px;
+}
+
+footer {
+  padding:30px 0;
+  background:#080807;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+footer strong { color:var(--gold); }
+
+.mobile-order { display:none; }
+
+@media(max-width:800px) {
+  .navlinks { display:none; }
+  .hero-grid,.about-grid { grid-template-columns:1fr; }
+  .menu-grid { grid-template-columns:repeat(2,1fr); }
+  .promotion { flex-direction:column; align-items:flex-start; }
+  .price { font-size:55px; }
+}
+
+@media(max-width:520px) {
+  .hero { padding:50px 0; }
+  section { padding:55px 0; }
+  .menu-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .menu-card { padding:16px; }
+  .menu-card h3 { font-size:16px; }
+  .menu-card p { font-size:13px; }
+  .heading h2 { font-size:30px; }
+  .hero h1 { font-size:49px; }
+  .mobile-order {
+    display:block;
+    position:fixed;
+    bottom:12px;
+    left:12px;
+    right:12px;
+    z-index:20;
+  }
+  .mobile-order a { width:100%; }
+  footer { padding-bottom:85px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">
+        DELIGHT
+        <span>AFRICAN KITCHEN</span>
+      </a>
+
+      <div class="navlinks">
+        <a href="#home">Home</a>
+        <a href="#special">Special Offer</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="button gold-button"
+         href="https://wa.me/447492986692">
+         Order Now
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container hero-grid">
+
+    <div>
+      <div class="tagline">DELICIOUS HOMEMADE MEALS</div>
+
+      <h1>
+        A Taste of <span>Home</span>,
+        Made with Love.
+      </h1>
+
+      <p>
+        Welcome to Delight African Kitchen.
+        Enjoy the familiar flavours of Nigerian
+        homemade cooking, prepared with care
+        and made to bring the taste of home closer to you.
+      </p>
+
+      <a class="button gold-button"
+         href="https://wa.me/447492986692">
+         Order on WhatsApp
+      </a>
+    </div>
+
+    <div class="hero-image">
+      <!-- Replace with your original flyer image -->
+      <img src="images/delight-jollof-flyer.png"
+           alt="Delight African Kitchen Jollof Rice and Chicken">
+    </div>
+
+  </div>
+</section>
+
+<section id="special">
+  <div class="container">
+    <div class="promotion">
+
+      <div>
+        <div class="tagline">OUR SPECIAL PROMOTION</div>
+
+        <h2>Nigerian Jollof Rice & Chicken</h2>
+
+        <p>
+          One generous plate, approximately 500g
+          total, including one medium chicken drumstick.
+        </p>
+
+        <p><strong>Minimum order: 2 plates.</strong></p>
+
+        <a class="button red-button"
+           href="https://wa.me/447492986692?text=Hello%2C%20I%20would%20like%20to%20order%20the%20Jollof%20Rice%20and%20Chicken%20special.">
+           Order This Special
+        </a>
+      </div>
+
+      <div class="price">
+        £5.99
+        <small>PER PLATE</small>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="container">
+
+    <div class="heading">
+      <div class="tagline">GOOD FOOD, GOOD MEMORIES</div>
+      <h2>Explore Our Menu</h2>
+      <p>Contact us for today's available dishes and prices.</p>
+    </div>
+
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="icon">✦</div>
+        <h3>Rice Dishes</h3>
+        <p>Discover our Nigerian rice dishes and special meals.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="icon">◈</div>
+        <h3>Soups & Stews</h3>
+        <p>Ask about our available traditional soups and stews.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="icon">❖</div>
+        <h3>Swallows</h3>
+        <p>Ask us about available swallow options.</p>
+      </div>
+
+      <div class="menu-card">
+        <div class="icon">✧</div>
+        <h3>Meat & Sides</h3>
+        <p>Find out about available meat options and sides.</p>
+      </div>
+
+    </div>
+
+    <div class="price-notice">
+      <strong>Price information:</strong>
+      Prices may change. Please contact us to confirm
+      current prices and availability when ordering.
+    </div>
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+
+    <div class="about-art">
+      <div>
+        <div style="font-size:55px;color:#f4c21b">✦</div>
+        <strong>DELICIOUS<br>HOMEMADE MEALS</strong>
+        <p>Bringing the taste of home closer to you.</p>
+      </div>
+    </div>
+
+    <div class="about-copy">
+      <div class="tagline">ABOUT DELIGHT</div>
+      <h2>Good Food Brings People Together</h2>
+
+      <p>
+        At Delight African Kitchen, our focus is simple:
+        delicious homemade meals with familiar flavours
+        that remind you of home.
+      </p>
+
+      <p>
+        Whether you are ordering a meal for yourself,
+        family or friends, get in touch to ask about
+        our menu and availability.
+      </p>
+
+      <a class="button gold-button"
+         href="https://wa.me/447492986692">
+         Talk to Us
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <h2>Ready to Order?</h2>
+
+    <p>
+      Send us a text or WhatsApp.
+      We will confirm prices and availability.
+      <br>
+      <strong>07492 986692</strong>
+    </p>
+
+    <a class="button"
+       href="https://wa.me/447492986692?text=Hello%20Delight%20African%20Kitchen%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
+       Message Us on WhatsApp
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>DELIGHT AFRICAN KITCHEN</strong>
+    <p>Delicious Homemade Meals</p>
+    <p>© <span id="year"></span> Delight African Kitchen</p>
+  </div>
+</footer>
+
+<div class="mobile-order">
+  <a class="button gold-button"
+     href="https://wa.me/447492986692">
+     Order on WhatsApp
+  </a>
+</div>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
