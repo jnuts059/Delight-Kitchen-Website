@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Delight African Kitchen</title>
-<meta name="description" content="Delicious homemade Nigerian meals. Order from Delight African Kitchen on WhatsApp.">
+<title>Delight African Kitchen | Nigerian Homemade Meals</title>
+<meta name="description" content="Enjoy delicious homemade Nigerian meals from Delight African Kitchen. Order through WhatsApp.">
 
 <style>
 :root {
@@ -16,521 +16,424 @@
   --cream:#fff8e9;
   --muted:#c9c0ad;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:var(--black);color:var(--cream)}
+a{text-decoration:none}
+.container{width:min(1150px,92%);margin:auto}
+header{background:#090908;border-bottom:1px solid #39332a;position:sticky;top:0;z-index:10}
+nav{min-height:80px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{font-size:25px;font-weight:900;color:var(--gold)}
+.logo span{display:block;font-size:11px;color:white;letter-spacing:3px}
+.navlinks{display:flex;gap:25px}
+.navlinks a{color:white;font-size:14px}
+.navlinks a:hover{color:var(--gold)}
+.button{display:inline-block;padding:14px 22px;border-radius:30px;font-weight:bold;text-align:center}
+.gold-button{background:var(--gold);color:#17130a}
+.red-button{background:var(--red);color:white}
+.hero{padding:75px 0;background:radial-gradient(circle at 80% 30%,#3b1b13,transparent 40%),linear-gradient(120deg,#11100e,#211b13)}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:45px}
+.tagline{color:var(--gold);font-weight:bold;letter-spacing:3px;font-size:13px}
+h1{font-size:clamp(45px,6vw,75px);line-height:1;margin:20px 0}
+h1 span{color:var(--gold)}
+.hero p{color:var(--muted);font-size:17px;line-height:1.8}
+section{padding:75px 0}
+.heading{text-align:center;margin-bottom:40px}
+.heading h2{font-size:38px;margin-bottom:10px}
+.heading p{color:var(--muted)}
+.promotion{background:linear-gradient(120deg,#251c11,#361711);border:1px solid #8e6918;border-radius:22px;padding:35px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px}
+.promotion h2{font-size:32px;margin:10px 0}
+.promotion p{color:var(--muted);line-height:1.7}
+.price{font-size:65px;font-weight:900;color:var(--gold);white-space:nowrap;text-align:center}
+.price small{display:block;font-size:13px;color:white}
+.menu-section{background:#1b1915}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.menu-card{background:#29251e;padding:25px;border:1px solid #454033;border-radius:15px;transition:.25s}
+.menu-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.menu-card .icon{color:var(--gold);font-size:30px}
+.menu-card h3{margin-bottom:8px}
+.menu-card p{color:var(--muted);font-size:14px;line-height:1.6}
+.price-notice{margin-top:25px;padding:18px;border-left:4px solid var(--red);background:#29251e;color:var(--muted)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-art{background:linear-gradient(135deg,#34240d,#491c16);min-height:300px;border-radius:20px;display:grid;place-items:center;text-align:center;padding:30px;border:1px solid #775b20}
+.about-art strong{font-size:32px;color:var(--gold)}
+.about-copy h2{font-size:38px}
+.about-copy p{color:var(--muted);line-height:1.8}
+.contact{background:linear-gradient(120deg,#9f1b17,#c92720);text-align:center}
+.contact h2{font-size:38px}
+.contact p{color:#ffe5dc;line-height:1.8}
+.contact .button{background:var(--cream);color:#241710;margin-top:15px}
+footer{padding:30px 0;background:#080807;text-align:center;color:var(--muted);font-size:13px}
+footer strong{color:var(--gold)}
+.mobile-order{display:none}
 
-* { box-sizing:border-box; }
-
-html { scroll-behavior:smooth; }
-
-body {
-  margin:0;
-  font-family:Arial, sans-serif;
-  background:var(--black);
-  color:var(--cream);
-}
-
-a { text-decoration:none; }
-
-.container {
-  width:min(1150px,92%);
-  margin:auto;
-}
-
-header {
-  background:#090908;
-  border-bottom:1px solid #39332a;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-nav {
-  min-height:80px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px;
-}
-
-.logo {
-  font-size:25px;
-  font-weight:900;
-  color:var(--gold);
-}
-
-.logo span {
-  display:block;
-  font-size:11px;
-  color:white;
-  letter-spacing:3px;
-}
-
-.navlinks {
-  display:flex;
-  gap:25px;
-}
-
-.navlinks a {
-  color:white;
-  font-size:14px;
-}
-
-.navlinks a:hover { color:var(--gold); }
-
-.button {
-  display:inline-block;
-  padding:14px 22px;
-  border-radius:30px;
-  font-weight:bold;
-  text-align:center;
-}
-
-.gold-button {
-  background:var(--gold);
-  color:#17130a;
-}
-
-.red-button {
-  background:var(--red);
-  color:white;
-}
-
-.hero {
-  padding:75px 0;
-  background:
-    radial-gradient(circle at 80% 30%,#3b1b13,transparent 40%),
-    linear-gradient(120deg,#11100e,#211b13);
-}
-
-.hero-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:45px;
-}
-
-.tagline {
-  color:var(--gold);
-  font-weight:bold;
-  letter-spacing:3px;
-  font-size:13px;
-}
-
-h1 {
-  font-size:clamp(45px,6vw,75px);
-  line-height:1;
-  margin:20px 0;
-}
-
-h1 span { color:var(--gold); }
-
-.hero p {
-  color:var(--muted);
-  font-size:17px;
-  line-height:1.8;
-}
-
-.hero-image img {
-  width:100%;
+/* SLIDESHOWS */
+.slideshow{
+  position:relative;
+  overflow:hidden;
   border-radius:20px;
+  background:#29251e;
+  border:1px solid #655024;
   box-shadow:0 15px 45px #0009;
 }
-
-section { padding:75px 0; }
-
-.heading {
-  text-align:center;
-  margin-bottom:40px;
-}
-
-.heading h2 {
-  font-size:38px;
-  margin-bottom:10px;
-}
-
-.heading p { color:var(--muted); }
-
-.promotion {
-  background:linear-gradient(120deg,#251c11,#361711);
-  border:1px solid #8e6918;
-  border-radius:22px;
-  padding:35px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:25px;
-}
-
-.promotion h2 {
-  font-size:32px;
-  margin:10px 0;
-}
-
-.promotion p { color:var(--muted); }
-
-.price {
-  font-size:65px;
-  font-weight:900;
-  color:var(--gold);
-  white-space:nowrap;
-}
-
-.price small {
+.slide-image{
   display:block;
-  font-size:13px;
-  text-align:center;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  aspect-ratio:4/3;
+  opacity:1;
+  transition:opacity .45s ease;
+}
+.slide-image.changing{opacity:.15}
+.slide-caption{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:35px 18px 18px;
+  background:linear-gradient(transparent,#000c);
   color:white;
+  font-weight:bold;
+  pointer-events:none;
 }
-
-.menu-section {
-  background:#1b1915;
+.slide-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:42px;height:42px;
+  border:0;border-radius:50%;
+  background:#000b;color:white;
+  font-size:25px;cursor:pointer;
 }
-
-.menu-grid {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:18px;
+.slide-arrow:hover{background:var(--gold);color:#111}
+.slide-arrow.prev{left:12px}
+.slide-arrow.next{right:12px}
+.slide-dots{
+  position:absolute;
+  bottom:12px;right:15px;
+  display:flex;gap:7px;
 }
-
-.menu-card {
-  background:#29251e;
-  padding:25px;
-  border:1px solid #454033;
-  border-radius:15px;
-  transition:.25s;
+.slide-dot{
+  width:9px;height:9px;
+  padding:0;border:0;border-radius:50%;
+  background:#ffffff80;cursor:pointer;
 }
+.slide-dot.active{background:var(--gold);transform:scale(1.3)}
+.food-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.food-card{background:#29251e;border:1px solid #454033;border-radius:16px;overflow:hidden}
+.food-card img{width:100%;height:220px;object-fit:cover;display:block}
+.food-card h3{margin:15px 16px 5px;color:var(--gold)}
+.food-card p{margin:0 16px 18px;color:var(--muted);font-size:14px;line-height:1.5}
+.gallery-section{background:#11100e}
+.gallery-section.alternate{background:#1b1915}
+.gallery-note{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
-.menu-card:hover {
-  transform:translateY(-5px);
-  border-color:var(--gold);
+@media(max-width:800px){
+ .navlinks{display:none}
+ .hero-grid,.about-grid{grid-template-columns:1fr}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+ .promotion{grid-template-columns:1fr}
+ .price{font-size:55px;text-align:left}
+ .food-gallery{grid-template-columns:repeat(2,1fr)}
 }
-
-.menu-card .icon {
-  color:var(--gold);
-  font-size:30px;
-}
-
-.menu-card h3 { margin-bottom:8px; }
-
-.menu-card p {
-  color:var(--muted);
-  font-size:14px;
-  line-height:1.6;
-}
-
-.price-notice {
-  margin-top:25px;
-  padding:18px;
-  border-left:4px solid var(--red);
-  background:#29251e;
-  color:var(--muted);
-}
-
-.about-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:40px;
-  align-items:center;
-}
-
-.about-art {
-  background:linear-gradient(135deg,#34240d,#491c16);
-  min-height:300px;
-  border-radius:20px;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:30px;
-  border:1px solid #775b20;
-}
-
-.about-art strong {
-  font-size:32px;
-  color:var(--gold);
-}
-
-.about-copy h2 { font-size:38px; }
-
-.about-copy p {
-  color:var(--muted);
-  line-height:1.8;
-}
-
-.contact {
-  background:linear-gradient(120deg,#9f1b17,#c92720);
-  text-align:center;
-}
-
-.contact h2 { font-size:38px; }
-
-.contact p {
-  color:#ffe5dc;
-  line-height:1.8;
-}
-
-.contact .button {
-  background:var(--cream);
-  color:#241710;
-  margin-top:15px;
-}
-
-footer {
-  padding:30px 0;
-  background:#080807;
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-}
-
-footer strong { color:var(--gold); }
-
-.mobile-order { display:none; }
-
-@media(max-width:800px) {
-  .navlinks { display:none; }
-  .hero-grid,.about-grid { grid-template-columns:1fr; }
-  .menu-grid { grid-template-columns:repeat(2,1fr); }
-  .promotion { flex-direction:column; align-items:flex-start; }
-  .price { font-size:55px; }
-}
-
-@media(max-width:520px) {
-  .hero { padding:50px 0; }
-  section { padding:55px 0; }
-  .menu-grid { grid-template-columns:1fr 1fr; gap:10px; }
-  .menu-card { padding:16px; }
-  .menu-card h3 { font-size:16px; }
-  .menu-card p { font-size:13px; }
-  .heading h2 { font-size:30px; }
-  .hero h1 { font-size:49px; }
-  .mobile-order {
-    display:block;
-    position:fixed;
-    bottom:12px;
-    left:12px;
-    right:12px;
-    z-index:20;
-  }
-  .mobile-order a { width:100%; }
-  footer { padding-bottom:85px; }
+@media(max-width:520px){
+ .hero{padding:50px 0}
+ section{padding:55px 0}
+ .menu-grid{grid-template-columns:1fr 1fr;gap:10px}
+ .menu-card{padding:16px}
+ .menu-card h3{font-size:16px}
+ .menu-card p{font-size:13px}
+ .heading h2{font-size:30px}
+ .hero h1{font-size:49px}
+ .food-gallery{grid-template-columns:1fr 1fr;gap:10px}
+ .food-card img{height:155px}
+ .food-card h3{font-size:15px}
+ .food-card p{font-size:12px}
+ .mobile-order{display:block;position:fixed;bottom:12px;left:12px;right:12px;z-index:20}
+ .mobile-order a{width:100%}
+ footer{padding-bottom:85px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#home">
-        DELIGHT
-        <span>AFRICAN KITCHEN</span>
-      </a>
-
-      <div class="navlinks">
-        <a href="#home">Home</a>
-        <a href="#special">Special Offer</a>
-        <a href="#menu">Our Menu</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-      <a class="button gold-button"
-         href="https://wa.me/447492986692">
-         Order Now
-      </a>
-    </nav>
-  </div>
+<div class="container">
+<nav>
+<a class="logo" href="#home">DELIGHT<span>AFRICAN KITCHEN</span></a>
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#special">Special Offer</a>
+<a href="#menu">Our Menu</a>
+<a href="#soups">Soups</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</div>
+<a class="button gold-button" href="https://wa.me/447492986692">Order Now</a>
+</nav>
+</div>
 </header>
 
 <main>
 
 <section class="hero" id="home">
-  <div class="container hero-grid">
+<div class="container hero-grid">
+<div>
+<div class="tagline">DELICIOUS HOMEMADE MEALS</div>
+<h1>A Taste of <span>Home</span>, Made with Love.</h1>
+<p>Welcome to Delight African Kitchen. Enjoy the familiar flavours of Nigerian homemade cooking, prepared with care and made to bring the taste of home closer to you.</p>
+<a class="button gold-button" href="https://wa.me/447492986692">Order on WhatsApp</a>
+</div>
 
-    <div>
-      <div class="tagline">DELICIOUS HOMEMADE MEALS</div>
-
-      <h1>
-        A Taste of <span>Home</span>,
-        Made with Love.
-      </h1>
-
-      <p>
-        Welcome to Delight African Kitchen.
-        Enjoy the familiar flavours of Nigerian
-        homemade cooking, prepared with care
-        and made to bring the taste of home closer to you.
-      </p>
-
-      <a class="button gold-button"
-         href="https://wa.me/447492986692">
-         Order on WhatsApp
-      </a>
-    </div>
-
-    <div class="hero-image">
-      <!-- Replace with your original flyer image -->
-      <img src="images/delight-jollof-flyer.png"
-           alt="Delight African Kitchen Jollof Rice and Chicken">
-    </div>
-
-  </div>
+<div class="slideshow" data-slideshow="hero">
+<img class="slide-image" src="images/jollof-plate-01.jpg" alt="Nigerian jollof rice and chicken" loading="eager">
+<div class="slide-caption">Bringing the taste of home closer to you</div>
+<button class="slide-arrow prev" aria-label="Previous image">‹</button>
+<button class="slide-arrow next" aria-label="Next image">›</button>
+<div class="slide-dots"></div>
+</div>
+</div>
 </section>
 
 <section id="special">
-  <div class="container">
-    <div class="promotion">
+<div class="container">
+<div class="promotion">
+<div>
+<div class="tagline">OUR SPECIAL PROMOTION</div>
+<h2>Nigerian Jollof Rice & Chicken</h2>
+<p>One generous plate, approximately 500g total, including one medium chicken drumstick.</p>
+<p><strong>Minimum order: 2 plates.</strong></p>
+<a class="button red-button" href="https://wa.me/447492986692?text=Hello%2C%20I%20would%20like%20to%20order%20the%20Jollof%20Rice%20and%20Chicken%20special.">Order This Special</a>
+</div>
 
-      <div>
-        <div class="tagline">OUR SPECIAL PROMOTION</div>
+<div>
+<div class="slideshow" data-slideshow="jollof">
+<img class="slide-image" src="images/jollof-500g-pack-01.jpg" alt="500g jollof rice takeaway pack with chicken" loading="lazy">
+<button class="slide-arrow prev" aria-label="Previous image">‹</button>
+<button class="slide-arrow next" aria-label="Next image">›</button>
+<div class="slide-dots"></div>
+</div>
+<div class="price">£5.99 <small>PER PLATE</small></div>
+</div>
+</div>
+</div>
+</section>
 
-        <h2>Nigerian Jollof Rice & Chicken</h2>
+<section class="gallery-section" id="soups">
+<div class="container">
+<div class="heading">
+<div class="tagline">TRADITIONAL NIGERIAN FLAVOURS</div>
+<h2>Our Nigerian Soups</h2>
+<p>Explore our traditional soups. Contact us to confirm availability and prices.</p>
+</div>
+<div class="food-gallery" id="soup-gallery">
+<div class="food-card"><img src="images/egusi-soup.jpg" alt="Egusi soup" loading="lazy"><h3>Egusi Soup</h3><p>Traditional melon-seed soup.</p></div>
+<div class="food-card"><img src="images/ogbono-soup.jpg" alt="Ogbono soup" loading="lazy"><h3>Ogbono Soup</h3><p>Rich, traditional draw soup.</p></div>
+<div class="food-card"><img src="images/okra-soup.jpg" alt="Okra soup" loading="lazy"><h3>Okra Soup</h3><p>Fresh Nigerian-style okra soup.</p></div>
+<div class="food-card"><img src="images/bitterleaf-soup.jpg" alt="Bitterleaf soup" loading="lazy"><h3>Bitterleaf Soup</h3><p>Traditional Ofe Onugbu.</p></div>
+<div class="food-card"><img src="images/oha-soup.jpg" alt="Oha soup" loading="lazy"><h3>Oha Soup</h3><p>A much-loved Nigerian classic.</p></div>
+<div class="food-card"><img src="images/nsala-soup.jpg" alt="Nsala soup" loading="lazy"><h3>Nsala Soup</h3><p>Traditional white soup.</p></div>
+<div class="food-card"><img src="images/banga-soup.jpg" alt="Banga soup" loading="lazy"><h3>Banga Soup</h3><p>Rich palm-fruit soup.</p></div>
+<div class="food-card"><img src="images/efo-riro.jpg" alt="Efo riro" loading="lazy"><h3>Efo Riro</h3><p>Rich Nigerian vegetable stew.</p></div>
+<div class="food-card"><img src="images/afang-soup.jpg" alt="Afang soup" loading="lazy"><h3>Afang Soup</h3><p>Traditional leafy vegetable soup.</p></div>
+<div class="food-card"><img src="images/edikang-ikong.jpg" alt="Edikang Ikong" loading="lazy"><h3>Edikang Ikong</h3><p>Traditional vegetable soup.</p></div>
+</div>
+<p class="gallery-note">Some dishes may be available on selected days. Please ask before ordering.</p>
+</div>
+</section>
 
-        <p>
-          One generous plate, approximately 500g
-          total, including one medium chicken drumstick.
-        </p>
+<section class="gallery-section alternate" id="swallows">
+<div class="container">
+<div class="heading">
+<div class="tagline">A PERFECT COMBINATION</div>
+<h2>Soups & Swallows</h2>
+<p>Traditional Nigerian soups served with your favourite swallow.</p>
+</div>
+<div class="food-gallery">
+<div class="food-card"><img src="images/egusi-with-pounded-yam.jpg" alt="Egusi with pounded yam" loading="lazy"><h3>Egusi & Pounded Yam</h3><p>A traditional favourite.</p></div>
+<div class="food-card"><img src="images/ogbono-with-eba.jpg" alt="Ogbono with eba" loading="lazy"><h3>Ogbono & Eba</h3><p>Rich draw soup with eba.</p></div>
+<div class="food-card"><img src="images/bitterleaf-with-fufu.jpg" alt="Bitterleaf soup with fufu" loading="lazy"><h3>Bitterleaf & Fufu</h3><p>Classic Nigerian combination.</p></div>
+<div class="food-card"><img src="images/oha-with-pounded-yam.jpg" alt="Oha soup with pounded yam" loading="lazy"><h3>Oha & Pounded Yam</h3><p>Enjoy a taste of home.</p></div>
+<div class="food-card"><img src="images/banga-with-starch.jpg" alt="Banga with starch" loading="lazy"><h3>Banga & Starch</h3><p>Traditional combination.</p></div>
+<div class="food-card"><img src="images/okra-with-eba.jpg" alt="Okra soup with eba" loading="lazy"><h3>Okra & Eba</h3><p>A familiar Nigerian meal.</p></div>
+</div>
+</div>
+</section>
 
-        <p><strong>Minimum order: 2 plates.</strong></p>
-
-        <a class="button red-button"
-           href="https://wa.me/447492986692?text=Hello%2C%20I%20would%20like%20to%20order%20the%20Jollof%20Rice%20and%20Chicken%20special.">
-           Order This Special
-        </a>
-      </div>
-
-      <div class="price">
-        £5.99
-        <small>PER PLATE</small>
-      </div>
-
-    </div>
-  </div>
+<section class="gallery-section" id="rice">
+<div class="container">
+<div class="heading">
+<div class="tagline">FRESHLY PREPARED</div>
+<h2>More Delicious Meals</h2>
+<p>Get in touch to ask about today's menu.</p>
+</div>
+<div class="food-gallery">
+<div class="food-card"><img src="images/nigerian-fried-rice.jpg" alt="Nigerian fried rice" loading="lazy"><h3>Fried Rice</h3><p>Colourful Nigerian-style fried rice.</p></div>
+<div class="food-card"><img src="images/white-rice-stew-chicken.jpg" alt="White rice stew and chicken" loading="lazy"><h3>Rice & Stew</h3><p>White rice with rich tomato stew.</p></div>
+<div class="food-card"><img src="images/peppered-chicken.jpg" alt="Peppered chicken" loading="lazy"><h3>Peppered Chicken</h3><p>Delicious Nigerian-style chicken.</p></div>
+<div class="food-card"><img src="images/fried-plantain.jpg" alt="Fried plantain" loading="lazy"><h3>Fried Plantain</h3><p>Golden, sweet fried plantain.</p></div>
+<div class="food-card"><img src="images/assorted-meat-pepper-soup.jpg" alt="Assorted meat pepper soup" loading="lazy"><h3>Pepper Soup</h3><p>Traditional Nigerian pepper soup.</p></div>
+<div class="food-card"><img src="images/beans-and-plantain.jpg" alt="Beans and plantain" loading="lazy"><h3>Beans & Plantain</h3><p>A hearty Nigerian meal.</p></div>
+</div>
+</div>
 </section>
 
 <section class="menu-section" id="menu">
-  <div class="container">
-
-    <div class="heading">
-      <div class="tagline">GOOD FOOD, GOOD MEMORIES</div>
-      <h2>Explore Our Menu</h2>
-      <p>Contact us for today's available dishes and prices.</p>
-    </div>
-
-    <div class="menu-grid">
-
-      <div class="menu-card">
-        <div class="icon">✦</div>
-        <h3>Rice Dishes</h3>
-        <p>Discover our Nigerian rice dishes and special meals.</p>
-      </div>
-
-      <div class="menu-card">
-        <div class="icon">◈</div>
-        <h3>Soups & Stews</h3>
-        <p>Ask about our available traditional soups and stews.</p>
-      </div>
-
-      <div class="menu-card">
-        <div class="icon">❖</div>
-        <h3>Swallows</h3>
-        <p>Ask us about available swallow options.</p>
-      </div>
-
-      <div class="menu-card">
-        <div class="icon">✧</div>
-        <h3>Meat & Sides</h3>
-        <p>Find out about available meat options and sides.</p>
-      </div>
-
-    </div>
-
-    <div class="price-notice">
-      <strong>Price information:</strong>
-      Prices may change. Please contact us to confirm
-      current prices and availability when ordering.
-    </div>
-
-  </div>
+<div class="container">
+<div class="heading">
+<div class="tagline">GOOD FOOD, GOOD MEMORIES</div>
+<h2>Explore Our Menu</h2>
+<p>Contact us for today's available dishes and prices.</p>
+</div>
+<div class="menu-grid">
+<div class="menu-card"><div class="icon">✦</div><h3>Rice Dishes</h3><p>Discover our Nigerian rice dishes and special meals.</p></div>
+<div class="menu-card"><div class="icon">◈</div><h3>Soups & Stews</h3><p>Ask about our available traditional soups and stews.</p></div>
+<div class="menu-card"><div class="icon">❖</div><h3>Swallows</h3><p>Ask us about available swallow options.</p></div>
+<div class="menu-card"><div class="icon">✧</div><h3>Meat & Sides</h3><p>Find out about available meat options and sides.</p></div>
+</div>
+<div class="price-notice"><strong>Price information:</strong> Prices may change. Please contact us to confirm current prices and availability when ordering.</div>
+</div>
 </section>
 
 <section id="about">
-  <div class="container about-grid">
-
-    <div class="about-art">
-      <div>
-        <div style="font-size:55px;color:#f4c21b">✦</div>
-        <strong>DELICIOUS<br>HOMEMADE MEALS</strong>
-        <p>Bringing the taste of home closer to you.</p>
-      </div>
-    </div>
-
-    <div class="about-copy">
-      <div class="tagline">ABOUT DELIGHT</div>
-      <h2>Good Food Brings People Together</h2>
-
-      <p>
-        At Delight African Kitchen, our focus is simple:
-        delicious homemade meals with familiar flavours
-        that remind you of home.
-      </p>
-
-      <p>
-        Whether you are ordering a meal for yourself,
-        family or friends, get in touch to ask about
-        our menu and availability.
-      </p>
-
-      <a class="button gold-button"
-         href="https://wa.me/447492986692">
-         Talk to Us
-      </a>
-    </div>
-
-  </div>
+<div class="container about-grid">
+<div class="about-art"><div><div style="font-size:55px;color:#f4c21b">✦</div><strong>DELICIOUS<br>HOMEMADE MEALS</strong><p>Bringing the taste of home closer to you.</p></div></div>
+<div class="about-copy">
+<div class="tagline">ABOUT DELIGHT</div>
+<h2>Good Food Brings People Together</h2>
+<p>At Delight African Kitchen, our focus is simple: delicious homemade meals with familiar flavours that remind you of home.</p>
+<p>Whether you are ordering a meal for yourself, family or friends, get in touch to ask about our menu and availability.</p>
+<a class="button gold-button" href="https://wa.me/447492986692">Talk to Us</a>
+</div>
+</div>
 </section>
 
 <section class="contact" id="contact">
-  <div class="container">
-
-    <h2>Ready to Order?</h2>
-
-    <p>
-      Send us a text or WhatsApp.
-      We will confirm prices and availability.
-      <br>
-      <strong>07492 986692</strong>
-    </p>
-
-    <a class="button"
-       href="https://wa.me/447492986692?text=Hello%20Delight%20African%20Kitchen%2C%20I%20would%20like%20to%20make%20an%20enquiry.">
-       Message Us on WhatsApp
-    </a>
-
-  </div>
+<div class="container">
+<h2>Ready to Order?</h2>
+<p>Send us a text or WhatsApp. We will confirm prices and availability.<br><strong>07492 986692</strong></p>
+<a class="button" href="https://wa.me/447492986692?text=Hello%20Delight%20African%20Kitchen%2C%20I%20would%20like%20to%20make%20an%20enquiry.">Message Us on WhatsApp</a>
+</div>
 </section>
 
 </main>
 
 <footer>
-  <div class="container">
-    <strong>DELIGHT AFRICAN KITCHEN</strong>
-    <p>Delicious Homemade Meals</p>
-    <p>© <span id="year"></span> Delight African Kitchen</p>
-  </div>
+<div class="container">
+<strong>DELIGHT AFRICAN KITCHEN</strong>
+<p>Delicious Homemade Meals</p>
+<p>© <span id="year"></span> Delight African Kitchen</p>
+</div>
 </footer>
 
 <div class="mobile-order">
-  <a class="button gold-button"
-     href="https://wa.me/447492986692">
-     Order on WhatsApp
-  </a>
+<a class="button gold-button" href="https://wa.me/447492986692">Order on WhatsApp</a>
 </div>
 
 <script>
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
+document.getElementById("year").textContent = new Date().getFullYear();
 
+/* Jollof photographs - all stored directly in images/ */
+const jollofImages = [
+ "jollof-500g-pack-01.jpg",
+ "jollof-500g-pack-02.jpg",
+ "jollof-closeup.jpg",
+ "jollof-dark-background.jpg",
+ "jollof-plate-01.jpg",
+ "jollof-plate-02.jpg",
+ "jollof-two-packs.jpg",
+ "jollof-with-plantain.jpg"
+];
+
+const heroImages = [
+ "jollof-plate-01.jpg",
+ "jollof-closeup.jpg",
+ "jollof-with-plantain.jpg",
+ "jollof-dark-background.jpg",
+ "jollof-plate-02.jpg"
+];
+
+function setupSlideshow(element, images, captions) {
+  const img = element.querySelector(".slide-image");
+  const dotsBox = element.querySelector(".slide-dots");
+  const previous = element.querySelector(".prev");
+  const next = element.querySelector(".next");
+  let current = 0;
+  let timer;
+
+  if (!img || !images.length) return;
+
+  dotsBox.innerHTML = "";
+  const dots = images.map((_, index) => {
+    const dot = document.createElement("button");
+    dot.className = "slide-dot";
+    dot.setAttribute("aria-label", "Show image " + (index + 1));
+    dot.addEventListener("click", () => show(index));
+    dotsBox.appendChild(dot);
+    return dot;
+  });
+
+  function show(index) {
+    current = (index + images.length) % images.length;
+    img.classList.add("changing");
+
+    const newSrc = "images/" + images[current];
+    const preload = new Image();
+
+    preload.onload = () => {
+      img.src = newSrc;
+      img.classList.remove("changing");
+    };
+    preload.onerror = () => {
+      img.classList.remove("changing");
+      dots[current].style.display = "none";
+    };
+    preload.src = newSrc;
+
+    dots.forEach((dot, i) => dot.classList.toggle("active", i === current));
+
+    if (captions) {
+      const caption = element.querySelector(".slide-caption");
+      if (caption) caption.textContent = captions[current] || "";
+    }
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => show(current + 1), 3000);
+  }
+
+  previous.addEventListener("click", () => {
+    show(current - 1);
+    restart();
+  });
+  next.addEventListener("click", () => {
+    show(current + 1);
+    restart();
+  });
+
+  element.addEventListener("mouseenter", () => clearInterval(timer));
+  element.addEventListener("mouseleave", restart);
+
+  show(0);
+  restart();
+}
+
+setupSlideshow(
+  document.querySelector('[data-slideshow="hero"]'),
+  heroImages,
+  [
+    "Fresh Nigerian Jollof Rice",
+    "Rich, smoky Jollof Rice",
+    "Jollof Rice with Plantain",
+    "A taste of home",
+    "Jollof Rice & Chicken"
+  ]
+);
+
+setupSlideshow(
+  document.querySelector('[data-slideshow="jollof"]'),
+  jollofImages
+);
+</script>
 </body>
 </html>
