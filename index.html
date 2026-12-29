@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google Tag Manager -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54Q6VNWG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17130f">
@@ -372,8 +380,6 @@ section {padding:65px 22px}
   border-radius:7px;
 }
 
-/* Swallows and soup slideshow */
-
 .swallow-showcase {
   max-width:850px;
   margin:auto;
@@ -592,8 +598,6 @@ footer {
 
 <main>
 
-<!-- HERO SECTION -->
-
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">Welcome to Delight African Kitchen</div>
@@ -623,8 +627,6 @@ footer {
   </div>
 </section>
 
-<!-- JOLLOF PROMOTION -->
-
 <section class="promo" id="promotion">
   <div class="section-inner promo-layout">
 
@@ -645,7 +647,7 @@ footer {
 
       <h2>Jollof Rice &amp; Chicken</h2>
 
-      <div class="price">£9.99 <span style="font-size:17px">per plate</span></div>
+      <div class="price">£9.99 <span style="font-size:17px">for 2 plates</span></div>
 
       <p>Enjoy delicious Nigerian Jollof Rice served with
          one medium chicken drumstick.</p>
@@ -672,7 +674,7 @@ footer {
 
         <p style="color:var(--cream);margin-bottom:12px">
           Estimated total:
-          <strong id="jollofTotal" style="color:var(--gold)">£19.98</strong>
+          <strong id="jollofTotal" style="color:var(--gold)">£9.99</strong>
         </p>
 
         <button class="whatsapp-button" type="button" onclick="orderJollof()">
@@ -687,8 +689,6 @@ footer {
 
   </div>
 </section>
-
-<!-- SOUPS SECTION -->
 
 <section class="menu-section" id="soups">
   <div class="section-inner">
@@ -801,8 +801,6 @@ footer {
   </div>
 </section>
 
-<!-- SWALLOWS AND SOUP COMBINATIONS SLIDESHOW -->
-
 <section class="menu-section" id="swallows" style="background:#211a13">
   <div class="section-inner">
 
@@ -849,8 +847,6 @@ footer {
 
   </div>
 </section>
-
-<!-- OTHER MEALS -->
 
 <section class="menu-section" id="meals">
   <div class="section-inner">
@@ -926,8 +922,6 @@ footer {
   </div>
 </section>
 
-<!-- ABOUT -->
-
 <section class="about">
   <div class="about-content">
 
@@ -943,8 +937,6 @@ footer {
 
   </div>
 </section>
-
-<!-- CONTACT -->
 
 <section class="contact" id="contact">
   <div class="section-inner">
@@ -964,8 +956,6 @@ footer {
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
   <p><strong style="color:var(--gold)">Delight African Kitchen</strong></p>
   <p>Delicious Homemade Meals | Bringing the taste of home closer to you.</p>
@@ -979,7 +969,6 @@ footer {
 
 <script>
 const whatsappNumber = "447492986692";
-
 const standardPrice = 9.99;
 
 function openWhatsApp(message) {
@@ -988,7 +977,9 @@ function openWhatsApp(message) {
 }
 
 function calculateJollofTotal(quantity) {
-  return quantity * standardPrice;
+  // Special offer: £9.99 for exactly two plates.
+  // Additional plates are charged at £9.99 each.
+  return quantity === 2 ? 9.99 : quantity * standardPrice;
 }
 
 function orderJollof() {
@@ -1005,7 +996,7 @@ function orderJollof() {
     "Hello Delight African Kitchen,\n\n" +
     "I would like to order the Jollof Rice and Chicken promotion.\n\n" +
     "Quantity: " + quantity + " plates\n" +
-    "Price: £9.99 per plate\n" +
+    "Price: " + (quantity === 2 ? "2-plate special offer: £9.99 total" : "£9.99 per plate") + "\n" +
     "Estimated total: £" + total + "\n\n" +
     "Please confirm availability and collection or delivery arrangements.";
 
@@ -1028,7 +1019,7 @@ function enquireMeal(meal) {
   openWhatsApp(message);
 }
 
-/* All website image slideshows */
+/* Website image slideshows */
 
 const slides = {
   hero: [
@@ -1148,4 +1139,3 @@ document.getElementById("year").textContent =
 
 </body>
 </html>
-```
