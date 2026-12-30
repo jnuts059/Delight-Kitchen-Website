@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54Q6VNWG"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#17130f">
@@ -25,19 +17,15 @@
   --white:#fff;
   --muted:#c9bda9;
 }
-
 * {box-sizing:border-box;margin:0;padding:0}
 html {scroll-behavior:smooth}
-
 body {
   font-family:Arial,Helvetica,sans-serif;
   background:var(--black);
   color:var(--cream);
   line-height:1.6;
 }
-
 a {text-decoration:none;color:inherit}
-
 header {
   background:rgba(20,16,12,.97);
   border-bottom:1px solid rgba(217,164,65,.35);
@@ -45,7 +33,6 @@ header {
   top:0;
   z-index:100;
 }
-
 .nav {
   max-width:1200px;
   margin:auto;
@@ -55,14 +42,12 @@ header {
   justify-content:space-between;
   gap:20px;
 }
-
 .brand {
   color:var(--gold);
   font-size:21px;
   font-weight:800;
   letter-spacing:.5px;
 }
-
 .brand small {
   display:block;
   font-size:10px;
@@ -70,16 +55,13 @@ header {
   letter-spacing:2px;
   font-weight:normal;
 }
-
 nav {
   display:flex;
   gap:18px;
   align-items:center;
   font-size:14px;
 }
-
 nav a:hover {color:var(--gold)}
-
 .whatsapp-button {
   background:#218c50;
   color:white;
@@ -90,12 +72,10 @@ nav a:hover {color:var(--gold)}
   text-align:center;
   transition:.2s;
 }
-
 .whatsapp-button:hover {
   background:#176c3c;
   transform:translateY(-2px);
 }
-
 .gold-button {
   display:inline-block;
   background:var(--gold);
@@ -105,9 +85,7 @@ nav a:hover {color:var(--gold)}
   font-weight:bold;
   text-align:center;
 }
-
 .gold-button:hover {background:#f0bd5c}
-
 .hero {
   min-height:570px;
   display:grid;
@@ -117,9 +95,7 @@ nav a:hover {color:var(--gold)}
   padding:65px max(5%,calc((100% - 1150px)/2));
   background:linear-gradient(120deg,#21180f,#100e0b);
 }
-
 .hero-content {max-width:540px}
-
 .eyebrow {
   color:var(--gold);
   text-transform:uppercase;
@@ -128,22 +104,18 @@ nav a:hover {color:var(--gold)}
   font-weight:bold;
   margin-bottom:15px;
 }
-
 h1 {
   font-family:Georgia,serif;
   font-size:clamp(38px,5vw,62px);
   line-height:1.12;
   margin-bottom:20px;
 }
-
 h1 span {color:var(--gold)}
-
 .hero-content p {
   color:var(--muted);
   font-size:17px;
   margin-bottom:25px;
 }
-
 .hero-image {
   position:relative;
   height:420px;
@@ -153,7 +125,6 @@ h1 span {color:var(--gold)}
   box-shadow:0 15px 50px #0009;
   background:#30251a;
 }
-
 .hero-image img,
 .promo-image img {
   width:100%;
@@ -161,7 +132,6 @@ h1 span {color:var(--gold)}
   object-fit:cover;
   display:block;
 }
-
 .slide-controls {
   position:absolute;
   bottom:15px;
@@ -172,7 +142,6 @@ h1 span {color:var(--gold)}
   align-items:center;
   gap:10px;
 }
-
 .slide-controls button {
   border:0;
   cursor:pointer;
@@ -183,56 +152,31 @@ h1 span {color:var(--gold)}
   height:31px;
   font-size:17px;
 }
-
-.dots {
-  display:flex;
-  gap:6px;
-}
-
+.dots {display:flex;gap:6px}
 .dots button {
   width:9px;
   height:9px;
   padding:0;
   opacity:.65;
 }
-
-.dots button.active {
-  background:var(--gold);
-  opacity:1;
-}
-
+.dots button.active {background:var(--gold);opacity:1}
 section {padding:65px 22px}
-
-.section-inner {
-  max-width:1150px;
-  margin:auto;
-}
-
-.section-heading {
-  text-align:center;
-  margin-bottom:35px;
-}
-
+.section-inner {max-width:1150px;margin:auto}
+.section-heading {text-align:center;margin-bottom:35px}
 .section-heading h2 {
   font-family:Georgia,serif;
   font-size:clamp(28px,4vw,39px);
   color:var(--gold);
   margin-bottom:8px;
 }
-
 .section-heading p {color:var(--muted)}
-
-.promo {
-  background:linear-gradient(135deg,#302012,#17120d);
-}
-
+.promo {background:linear-gradient(135deg,#302012,#17120d)}
 .promo-layout {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:35px;
   align-items:center;
 }
-
 .promo-image {
   height:390px;
   position:relative;
@@ -240,7 +184,6 @@ section {padding:65px 22px}
   border-radius:10px;
   background:#30251a;
 }
-
 .promo-copy h2 {
   font-family:Georgia,serif;
   font-size:38px;
@@ -248,21 +191,14 @@ section {padding:65px 22px}
   line-height:1.2;
   margin:12px 0;
 }
-
 .price {
   font-size:42px;
   color:var(--gold);
   font-weight:800;
   margin:10px 0;
 }
-
-.promo-copy p {
-  color:var(--muted);
-  margin-bottom:13px;
-}
-
+.promo-copy p {color:var(--muted);margin-bottom:13px}
 .promo-copy strong {color:var(--cream)}
-
 .offer-note {
   display:inline-block;
   background:rgba(169,45,34,.2);
@@ -273,7 +209,6 @@ section {padding:65px 22px}
   margin:5px 0 12px;
   font-weight:bold;
 }
-
 .order-panel {
   background:#100e0b;
   border:1px solid rgba(217,164,65,.4);
@@ -281,13 +216,7 @@ section {padding:65px 22px}
   padding:18px;
   margin-top:22px;
 }
-
-.order-panel label {
-  display:block;
-  margin-bottom:8px;
-  font-weight:bold;
-}
-
+.order-panel label {display:block;margin-bottom:8px;font-weight:bold}
 .order-panel select {
   width:100%;
   padding:12px;
@@ -298,28 +227,19 @@ section {padding:65px 22px}
   margin-bottom:13px;
   font-size:16px;
 }
-
 .order-panel .whatsapp-button {
   width:100%;
   border:0;
   cursor:pointer;
   font-size:16px;
 }
-
-.minimum {
-  color:var(--gold)!important;
-  font-size:13px;
-  margin-top:10px;
-}
-
+.minimum {color:var(--gold)!important;font-size:13px;margin-top:10px}
 .menu-section {background:#17130f}
-
 .menu-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:22px;
 }
-
 .menu-card {
   background:#241d16;
   border:1px solid rgba(217,164,65,.2);
@@ -327,12 +247,7 @@ section {padding:65px 22px}
   overflow:hidden;
   transition:.25s;
 }
-
-.menu-card:hover {
-  transform:translateY(-5px);
-  border-color:var(--gold);
-}
-
+.menu-card:hover {transform:translateY(-5px);border-color:var(--gold)}
 .menu-card img {
   width:100%;
   height:220px;
@@ -340,22 +255,14 @@ section {padding:65px 22px}
   display:block;
   background:#33271b;
 }
-
 .menu-card-content {padding:17px}
-
 .menu-card h3 {
   color:var(--gold);
   font-family:Georgia,serif;
   font-size:21px;
   margin-bottom:5px;
 }
-
-.menu-card p {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:13px;
-}
-
+.menu-card p {color:var(--muted);font-size:14px;margin-bottom:13px}
 .menu-card button {
   background:transparent;
   border:1px solid var(--gold);
@@ -365,12 +272,7 @@ section {padding:65px 22px}
   cursor:pointer;
   font-weight:bold;
 }
-
-.menu-card button:hover {
-  background:var(--gold);
-  color:#21170a;
-}
-
+.menu-card button:hover {background:var(--gold);color:#21170a}
 .menu-note {
   text-align:center;
   color:var(--muted);
@@ -379,7 +281,6 @@ section {padding:65px 22px}
   border:1px solid rgba(217,164,65,.25);
   border-radius:7px;
 }
-
 .swallow-showcase {
   max-width:850px;
   margin:auto;
@@ -389,37 +290,16 @@ section {padding:65px 22px}
   overflow:hidden;
   box-shadow:0 12px 35px #0006;
 }
-
-.swallow-photo {
-  height:480px;
-  position:relative;
-  background:#30251a;
-}
-
-.swallow-photo img {
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:cover;
-}
-
-.swallow-details {
-  padding:22px;
-  text-align:center;
-}
-
+.swallow-photo {height:480px;position:relative;background:#30251a}
+.swallow-photo img {width:100%;height:100%;display:block;object-fit:cover}
+.swallow-details {padding:22px;text-align:center}
 .swallow-details h3 {
   color:var(--gold);
   font-family:Georgia,serif;
   font-size:26px;
   margin-bottom:7px;
 }
-
-.swallow-details p {
-  color:var(--muted);
-  margin-bottom:15px;
-}
-
+.swallow-details p {color:var(--muted);margin-bottom:15px}
 .swallow-controls {
   position:absolute;
   bottom:15px;
@@ -430,7 +310,6 @@ section {padding:65px 22px}
   justify-content:center;
   gap:12px;
 }
-
 .swallow-controls button {
   border:0;
   cursor:pointer;
@@ -441,63 +320,26 @@ section {padding:65px 22px}
   height:36px;
   font-size:20px;
 }
-
-.swallow-dots {
-  display:flex;
-  gap:7px;
-}
-
-.swallow-dots button {
-  width:10px;
-  height:10px;
-  padding:0;
-  opacity:.65;
-}
-
-.swallow-dots button.active {
-  background:var(--gold);
-  opacity:1;
-}
-
-.about {
-  background:#241c14;
-  text-align:center;
-}
-
-.about-content {
-  max-width:760px;
-  margin:auto;
-}
-
+.swallow-dots {display:flex;gap:7px}
+.swallow-dots button {width:10px;height:10px;padding:0;opacity:.65}
+.swallow-dots button.active {background:var(--gold);opacity:1}
+.about {background:#241c14;text-align:center}
+.about-content {max-width:760px;margin:auto}
 .about h2 {
   color:var(--gold);
   font-family:Georgia,serif;
   font-size:35px;
   margin-bottom:15px;
 }
-
-.about p {
-  color:var(--muted);
-  margin-bottom:15px;
-}
-
-.contact {
-  background:#100e0b;
-  text-align:center;
-}
-
+.about p {color:var(--muted);margin-bottom:15px}
+.contact {background:#100e0b;text-align:center}
 .contact h2 {
   font-family:Georgia,serif;
   font-size:35px;
   color:var(--gold);
   margin-bottom:12px;
 }
-
-.contact p {
-  color:var(--muted);
-  margin-bottom:22px;
-}
-
+.contact p {color:var(--muted);margin-bottom:22px}
 footer {
   padding:25px 20px;
   background:#090807;
@@ -505,7 +347,6 @@ footer {
   color:#a99c89;
   font-size:13px;
 }
-
 .floating-whatsapp {
   position:fixed;
   bottom:20px;
@@ -518,10 +359,8 @@ footer {
   font-weight:bold;
   box-shadow:0 4px 15px #0008;
 }
-
 @media(max-width:800px) {
   .nav {flex-wrap:wrap}
-
   nav {
     order:3;
     width:100%;
@@ -529,44 +368,21 @@ footer {
     gap:15px;
     flex-wrap:wrap;
   }
-
-  .hero {
-    grid-template-columns:1fr;
-    padding:48px 20px;
-  }
-
+  .hero {grid-template-columns:1fr;padding:48px 20px}
   .hero-image {height:300px}
-
   .promo-layout {grid-template-columns:1fr}
-
   .promo-image {height:300px}
-
   .menu-grid {grid-template-columns:repeat(2,1fr)}
 }
-
 @media(max-width:520px) {
   .brand {font-size:18px}
-
   .nav {padding:12px 15px}
-
-  nav {
-    font-size:12px;
-    gap:12px;
-  }
-
+  nav {font-size:12px;gap:12px}
   .menu-grid {grid-template-columns:1fr}
-
   .menu-card img {height:230px}
-
   section {padding:48px 16px}
-
-  .floating-whatsapp {
-    bottom:13px;
-    right:12px;
-  }
-
+  .floating-whatsapp {bottom:13px;right:12px}
   .swallow-photo {height:300px}
-
   .swallow-details h3 {font-size:22px}
 }
 </style>
@@ -598,6 +414,8 @@ footer {
 
 <main>
 
+<!-- HERO SECTION -->
+
 <section class="hero" id="home">
   <div class="hero-content">
     <div class="eyebrow">Welcome to Delight African Kitchen</div>
@@ -627,6 +445,8 @@ footer {
   </div>
 </section>
 
+<!-- JOLLOF PROMOTION -->
+
 <section class="promo" id="promotion">
   <div class="section-inner promo-layout">
 
@@ -647,7 +467,7 @@ footer {
 
       <h2>Jollof Rice &amp; Chicken</h2>
 
-      <div class="price">£9.99 <span style="font-size:17px">for 2 plates</span></div>
+      <div class="price">£9.99 <span style="font-size:17px">per plate</span></div>
 
       <p>Enjoy delicious Nigerian Jollof Rice served with
          one medium chicken drumstick.</p>
@@ -674,7 +494,7 @@ footer {
 
         <p style="color:var(--cream);margin-bottom:12px">
           Estimated total:
-          <strong id="jollofTotal" style="color:var(--gold)">£9.99</strong>
+          <strong id="jollofTotal" style="color:var(--gold)">£19.98</strong>
         </p>
 
         <button class="whatsapp-button" type="button" onclick="orderJollof()">
@@ -689,6 +509,8 @@ footer {
 
   </div>
 </section>
+
+<!-- SOUPS SECTION -->
 
 <section class="menu-section" id="soups">
   <div class="section-inner">
@@ -801,6 +623,8 @@ footer {
   </div>
 </section>
 
+<!-- SWALLOWS AND SOUP COMBINATIONS SLIDESHOW -->
+
 <section class="menu-section" id="swallows" style="background:#211a13">
   <div class="section-inner">
 
@@ -847,6 +671,8 @@ footer {
 
   </div>
 </section>
+
+<!-- OTHER MEALS -->
 
 <section class="menu-section" id="meals">
   <div class="section-inner">
@@ -922,6 +748,8 @@ footer {
   </div>
 </section>
 
+<!-- ABOUT -->
+
 <section class="about">
   <div class="about-content">
 
@@ -937,6 +765,8 @@ footer {
 
   </div>
 </section>
+
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
   <div class="section-inner">
@@ -956,6 +786,8 @@ footer {
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
   <p><strong style="color:var(--gold)">Delight African Kitchen</strong></p>
   <p>Delicious Homemade Meals | Bringing the taste of home closer to you.</p>
@@ -969,6 +801,7 @@ footer {
 
 <script>
 const whatsappNumber = "447492986692";
+
 const standardPrice = 9.99;
 
 function openWhatsApp(message) {
@@ -977,9 +810,7 @@ function openWhatsApp(message) {
 }
 
 function calculateJollofTotal(quantity) {
-  // Special offer: £9.99 for exactly two plates.
-  // Additional plates are charged at £9.99 each.
-  return quantity === 2 ? 9.99 : quantity * standardPrice;
+  return quantity * standardPrice;
 }
 
 function orderJollof() {
@@ -996,7 +827,7 @@ function orderJollof() {
     "Hello Delight African Kitchen,\n\n" +
     "I would like to order the Jollof Rice and Chicken promotion.\n\n" +
     "Quantity: " + quantity + " plates\n" +
-    "Price: " + (quantity === 2 ? "2-plate special offer: £9.99 total" : "£9.99 per plate") + "\n" +
+    "Price: £9.99 per plate\n" +
     "Estimated total: £" + total + "\n\n" +
     "Please confirm availability and collection or delivery arrangements.";
 
@@ -1019,7 +850,7 @@ function enquireMeal(meal) {
   openWhatsApp(message);
 }
 
-/* Website image slideshows */
+/* All website image slideshows */
 
 const slides = {
   hero: [
