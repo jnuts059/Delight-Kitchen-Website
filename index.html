@@ -385,6 +385,35 @@ footer {
   .swallow-photo {height:300px}
   .swallow-details h3 {font-size:22px}
 }
+
+/* Customer gallery and reviews */
+.community-section {background:#211a13}
+.community-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.community-card {background:#241d16;border:1px solid rgba(217,164,65,.25);border-radius:9px;overflow:hidden}
+.community-card img {width:100%;height:230px;object-fit:cover;display:block;background:#30251a}
+.community-card-content {padding:16px}
+.community-card h3 {color:var(--gold);font-family:Georgia,serif;font-size:20px;margin-bottom:5px}
+.community-card p {color:var(--muted);font-size:14px}
+.reviews-section {background:#17130f}
+.review-layout {display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.review-form,.review-item {background:#241d16;border:1px solid rgba(217,164,65,.25);border-radius:9px;padding:20px}
+.review-form label {display:block;color:var(--cream);font-weight:bold;margin:12px 0 6px}
+.review-form input,.review-form select,.review-form textarea {width:100%;padding:12px;border:1px solid #8c7041;border-radius:5px;background:#fff8e9;color:#21170a;font:inherit}
+.review-form textarea {min-height:115px;resize:vertical}
+.review-form button {margin-top:15px}
+.review-list {display:grid;gap:14px}
+.review-item h3 {color:var(--gold);font-family:Georgia,serif;margin-bottom:4px}
+.review-stars {color:var(--gold);letter-spacing:2px;margin-bottom:7px}
+.community-status {color:var(--muted);text-align:center;padding:18px}
+@media(max-width:800px) {
+  .community-grid {grid-template-columns:repeat(2,1fr)}
+  .review-layout {grid-template-columns:1fr}
+}
+@media(max-width:520px) {
+  .community-grid {grid-template-columns:1fr}
+  .community-card img {height:230px}
+}
+
 </style>
 </head>
 
@@ -403,6 +432,8 @@ footer {
       <a href="#soups">Soups</a>
       <a href="#swallows">Swallows</a>
       <a href="#meals">Other Meals</a>
+      <a href="#kitchen-gallery">From Our Kitchen</a>
+      <a href="#customer-reviews">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
 
@@ -748,6 +779,57 @@ footer {
   </div>
 </section>
 
+
+<!-- RECENTLY PREPARED MEALS / CUSTOMER GALLERY -->
+<section class="community-section" id="kitchen-gallery">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">Fresh From Our Kitchen</div>
+      <h2>From Our Kitchen to Your Table</h2>
+      <p>A little look at meals freshly prepared and shared with our customers.</p>
+    </div>
+    <div class="community-grid" id="publicFoodGallery">
+      <p class="community-status">Loading our latest meals...</p>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="reviews-section" id="customer-reviews">
+  <div class="section-inner">
+    <div class="section-heading">
+      <div class="eyebrow">Your Experience Matters</div>
+      <h2>Customer Reviews</h2>
+      <p>Enjoyed a meal from us? Share your experience. Reviews are checked before appearing on the website.</p>
+    </div>
+    <div class="review-layout">
+      <form class="review-form" id="customerReviewForm">
+        <h3 style="color:var(--gold);font-family:Georgia,serif;font-size:23px">Leave a Review</h3>
+        <label for="reviewName">Your name</label>
+        <input id="reviewName" name="customer_name" maxlength="80" required placeholder="Enter your name">
+        <label for="reviewRating">Your rating</label>
+        <select id="reviewRating" name="rating" required>
+          <option value="5">★★★★★ – Excellent</option>
+          <option value="4">★★★★ – Very good</option>
+          <option value="3">★★★ – Good</option>
+          <option value="2">★★ – Fair</option>
+          <option value="1">★ – Poor</option>
+        </select>
+        <label for="reviewText">Your review</label>
+        <textarea id="reviewText" name="review_text" maxlength="1000" required placeholder="Tell us what you enjoyed..."></textarea>
+        <button class="gold-button" type="submit">Submit Review</button>
+        <p id="reviewFormMessage" class="community-status" role="status" aria-live="polite">Your review will only appear after approval.</p>
+      </form>
+      <div>
+        <h3 style="color:var(--gold);font-family:Georgia,serif;font-size:23px;margin:0 0 15px">What Customers Say</h3>
+        <div class="review-list" id="approvedReviews">
+          <p class="community-status">Loading customer reviews...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 
 <section class="about">
@@ -799,6 +881,7 @@ footer {
    href="https://wa.me/447492986692?text=Hello%20Delight%20African%20Kitchen."
    target="_blank" rel="noopener">WhatsApp</a>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const whatsappNumber = "447492986692";
 
@@ -961,6 +1044,133 @@ showSlide("swallow");
 setInterval(() => moveSlide("hero",1),3000);
 setInterval(() => moveSlide("promo",1),3000);
 setInterval(() => moveSlide("swallow",1),3000);
+
+
+/* Public customer reviews and food gallery */
+const SUPABASE_URL = "https://kpnslndyyecahgsjjszj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pEH2oTE4_8hcwGHd9_iU1g_DHJiFCrU";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+async function loadPublicFoodGallery() {
+  const container = document.getElementById("publicFoodGallery");
+  try {
+    const { data, error } = await supabaseClient
+      .from("food_gallery")
+      .select("title, description, image_path, category, created_at")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = '<p class="community-status">We will be sharing freshly prepared meals here soon. Please check back.</p>';
+      return;
+    }
+
+    container.innerHTML = "";
+    data.forEach((meal) => {
+      const { data: imageData } = supabaseClient.storage
+        .from("food-gallery")
+        .getPublicUrl(meal.image_path);
+      const card = document.createElement("article");
+      card.className = "community-card";
+
+      const img = document.createElement("img");
+      img.src = imageData.publicUrl;
+      img.alt = meal.title || "Meal from Delight African Kitchen";
+      img.loading = "lazy";
+      card.appendChild(img);
+
+      const content = document.createElement("div");
+      content.className = "community-card-content";
+      const title = document.createElement("h3");
+      title.textContent = meal.title || "Fresh from our kitchen";
+      content.appendChild(title);
+
+      if (meal.description) {
+        const description = document.createElement("p");
+        description.textContent = meal.description;
+        content.appendChild(description);
+      }
+      card.appendChild(content);
+      container.appendChild(card);
+    });
+  } catch (error) {
+    console.error("Food gallery could not be loaded:", error);
+    container.innerHTML = '<p class="community-status">Our latest meal photos will be available here shortly.</p>';
+  }
+}
+
+async function loadApprovedReviews() {
+  const container = document.getElementById("approvedReviews");
+  try {
+    const { data, error } = await supabaseClient
+      .from("reviews")
+      .select("customer_name, rating, review_text, created_at")
+      .eq("status", "approved")
+      .order("created_at", { ascending: false });
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.innerHTML = '<p class="community-status">Be the first to share your experience with us.</p>';
+      return;
+    }
+
+    container.innerHTML = "";
+    data.forEach((review) => {
+      const item = document.createElement("article");
+      item.className = "review-item";
+      const name = document.createElement("h3");
+      name.textContent = review.customer_name;
+      const stars = document.createElement("div");
+      stars.className = "review-stars";
+      stars.textContent = "★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)));
+      const message = document.createElement("p");
+      message.style.color = "var(--muted)";
+      message.textContent = review.review_text;
+      item.append(name, stars, message);
+      container.appendChild(item);
+    });
+  } catch (error) {
+    console.error("Customer reviews could not be loaded:", error);
+    container.innerHTML = '<p class="community-status">Customer reviews will be available here shortly.</p>';
+  }
+}
+
+document.getElementById("customerReviewForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const message = document.getElementById("reviewFormMessage");
+  const submitButton = form.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
+
+  const review = {
+    customer_name: document.getElementById("reviewName").value.trim(),
+    rating: Number(document.getElementById("reviewRating").value),
+    review_text: document.getElementById("reviewText").value.trim(),
+    status: "pending"
+  };
+
+  try {
+    if (!review.customer_name || !review.review_text) {
+      throw new Error("Please enter your name and review.");
+    }
+    const { error } = await supabaseClient.from("reviews").insert([review]);
+    if (error) throw error;
+    form.reset();
+    message.textContent = "Thank you! Your review has been submitted and will appear if approved.";
+  } catch (error) {
+    console.error("Review submission failed:", error);
+    message.textContent = error.message || "Sorry, your review could not be submitted. Please try again.";
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Review";
+  }
+});
+
+loadPublicFoodGallery();
+loadApprovedReviews();
+
 
 /* Footer year */
 
