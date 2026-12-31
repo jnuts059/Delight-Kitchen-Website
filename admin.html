@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17130f">
+<title>Admin | Delight African Kitchen</title>
+<style>
+:root{--black:#17130f;--panel:#241d16;--panel2:#30251b;--gold:#d9a441;--cream:#fff8e9;--muted:#c9bda9;--green:#218c50;--red:#a92d22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--cream);font:15px/1.55 Arial,Helvetica,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1100px,calc(100% - 30px));margin:35px auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid #59452a;padding:0 0 20px;margin-bottom:25px}
+.brand{font:bold 22px Georgia,serif;color:var(--gold)}
+.brand small{display:block;font:11px Arial,sans-serif;letter-spacing:2px;color:var(--cream);margin-top:4px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid #59452a;border-radius:12px;padding:22px;margin:18px 0}
+h1,h2,h3{font-family:Georgia,serif}
+h1{font-size:30px;margin:0 0 8px;color:var(--gold)}
+h2{font-size:24px;color:var(--gold);margin:0 0 15px}
+h3{margin:0 0 8px;color:var(--gold)}
+label{display:block;font-weight:bold;margin:12px 0 6px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #776044;border-radius:7px;background:#fff8e9;color:#21170a}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;border-radius:7px;padding:11px 16px;font-weight:bold;background:var(--gold);color:#21170a}
+.btn:hover{filter:brightness(1.08)}
+.btn.green{background:var(--green);color:white}
+.btn.red{background:var(--red);color:white}
+.btn.secondary{background:#51402b;color:var(--cream)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hidden{display:none!important}
+.notice{padding:12px 14px;border-radius:7px;background:#30251b;border:1px solid #59452a;margin:12px 0}
+.error{border-color:#a92d22;color:#ffd1ca}
+.success{border-color:#218c50;color:#c8f2d5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab{background:#30251b;color:var(--cream);border:1px solid #59452a;border-radius:7px;padding:10px 15px}
+.tab.active{background:var(--gold);color:#21170a;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px}
+.item{background:#1b1611;border:1px solid #59452a;border-radius:9px;padding:15px;min-width:0}
+.item p{white-space:pre-wrap;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--muted)}
+.stars{color:var(--gold);letter-spacing:2px}
+.photo{width:100%;height:190px;object-fit:cover;border-radius:7px;background:#30251b}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+#loginBox{max-width:480px;margin:70px auto}
+#status{margin-top:12px}
+#busy{color:var(--gold);margin:12px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:600px){.wrap{margin:20px auto}.card{padding:16px}header{align-items:flex-start;flex-direction:column}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">DELIGHT AFRICAN KITCHEN<small>ADMINISTRATION</small></div>
+    <button id="logoutBtn" class="btn secondary hidden" type="button">Log out</button>
+  </header>
+
+  <section id="loginBox" class="card">
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage customer reviews and food photographs.</p>
+    <form id="loginForm">
+      <label for="email">Email address</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <div class="actions"><button class="btn" type="submit">Log in</button></div>
+    </form>
+    <div id="loginMessage" class="notice hidden" role="status"></div>
+  </section>
+
+  <main id="app" class="hidden">
+    <h1>Your dashboard</h1>
+    <p class="muted">Manage customer feedback and share meals from your kitchen.</p>
+    <div id="status" class="notice hidden" role="status"></div>
+    <div id="busy" class="hidden">Please wait…</div>
+    <div class="tabs">
+      <button class="tab active" data-tab="reviews" type="button">Customer reviews</button>
+      <button class="tab" data-tab="gallery" type="button">Food gallery</button>
+    </div>
+
+    <section id="reviewsPanel">
+      <div class="card">
+        <div class="row">
+          <div><h2>Customer reviews</h2><p class="muted">Approve a review before it appears on your public website.</p></div>
+          <button id="refreshReviews" class="btn secondary" type="button">Refresh</button>
+        </div>
+        <div id="reviewsList" class="grid"></div>
+      </div>
+    </section>
+
+    <section id="galleryPanel" class="hidden">
+      <div class="card">
+        <h2>Upload a food photograph</h2>
+        <p class="muted">Choose a picture from your phone or computer. Only publish photos you have permission to share.</p>
+        <form id="uploadForm">
+          <label for="foodImage">Food photograph</label>
+          <input id="foodImage" type="file" accept="image/*" required>
+          <label for="foodTitle">Meal name / title</label>
+          <input id="foodTitle" type="text" maxlength="120" placeholder="e.g. Fresh Jollof Rice & Chicken" required>
+          <label for="foodDescription">Caption (optional)</label>
+          <textarea id="foodDescription" maxlength="600" placeholder="e.g. Freshly prepared and packed for today's orders."></textarea>
+          <label for="foodCategory">Gallery section</label>
+          <select id="foodCategory">
+            <option>From Our Kitchen</option>
+            <option>Recently Prepared & Delivered</option>
+            <option>Customer Favourites</option>
+          </select>
+          <div class="actions"><button id="uploadBtn" class="btn green" type="submit">Upload photograph</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div><h2>Your food photographs</h2><p class="muted">Publish, unpublish or remove photos from the public gallery.</p></div>
+          <button id="refreshGallery" class="btn secondary" type="button">Refresh</button>
+        </div>
+        <div id="galleryList" class="grid"></div>
+      </div>
+    </section>
+  </main>
+  <footer>Delight African Kitchen · Private administration</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://kpnslndyyecahgsjjszj.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pEH2oTE4_8hcwGHd9_iU1g_DHJiFCrU";
+const BUCKET = "food-gallery";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const $ = (id) => document.getElementById(id);
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[ch]));
+
+function showStatus(message, type="") {
+  const box = $("status");
+  box.textContent = message;
+  box.className = "notice" + (type ? " " + type : "");
+  box.classList.remove("hidden");
+}
+function busy(on) { $("busy").classList.toggle("hidden", !on); }
+
+async function checkAdmin() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { showLogin(); return; }
+
+  const { data, error } = await db.rpc("is_admin");
+  if (error || data !== true) {
+    await db.auth.signOut();
+    showLogin();
+    $("loginMessage").textContent = "This account does not have administrator access. Check that its user ID was added to the admins table.";
+    $("loginMessage").classList.remove("hidden");
+    return;
+  }
+
+  $("loginBox").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("logoutBtn").classList.remove("hidden");
+  await loadReviews();
+  await loadGallery();
+}
+function showLogin() {
+  $("loginBox").classList.remove("hidden");
+  $("app").classList.add("hidden");
+  $("logoutBtn").classList.add("hidden");
+}
+
+$("loginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("loginMessage").classList.add("hidden");
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const { error } = await db.auth.signInWithPassword({ email, password });
+  if (error) {
+    $("loginMessage").textContent = error.message;
+    $("loginMessage").classList.remove("hidden");
+    return;
+  }
+  await checkAdmin();
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showLogin();
+});
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b === button));
+    $("reviewsPanel").classList.toggle("hidden", button.dataset.tab !== "reviews");
+    $("galleryPanel").classList.toggle("hidden", button.dataset.tab !== "gallery");
+  });
+});
+
+async function loadReviews() {
+  busy(true);
+  const { data, error } = await db.from("reviews").select("*").order("created_at", { ascending:false });
+  busy(false);
+  if (error) { showStatus("Could not load reviews: " + error.message, "error"); return; }
+  const list = $("reviewsList");
+  if (!data.length) { list.innerHTML = '<p class="muted">No customer reviews have been submitted yet.</p>'; return; }
+  list.innerHTML = data.map(review => `
+    <article class="item">
+      <div class="row">
+        <strong>${escapeHTML(review.customer_name)}</strong>
+        <span class="meta">${escapeHTML(new Date(review.created_at).toLocaleDateString())}</span>
+      </div>
+      <div class="stars">${"★".repeat(review.rating)}${"☆".repeat(5-review.rating)}</div>
+      <p>${escapeHTML(review.review_text)}</p>
+      <p class="meta">Status: ${escapeHTML(review.status)}</p>
+      <div class="actions">
+        ${review.status !== "approved" ? `<button class="btn green" data-review-action="approve" data-id="${review.id}">Approve</button>` : ""}
+        ${review.status !== "rejected" ? `<button class="btn secondary" data-review-action="reject" data-id="${review.id}">Reject</button>` : ""}
+        <button class="btn red" data-review-action="delete" data-id="${review.id}">Delete</button>
+      </div>
+    </article>`).join("");
+}
+
+$("reviewsList").addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-review-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  const action = button.dataset.reviewAction;
+  if (action === "delete" && !confirm("Permanently delete this review?")) return;
+  busy(true);
+  let result;
+  if (action === "delete") result = await db.from("reviews").delete().eq("id", id);
+  else result = await db.from("reviews").update({ status: action === "approve" ? "approved" : "rejected" }).eq("id", id);
+  busy(false);
+  if (result.error) showStatus("Review update failed: " + result.error.message, "error");
+  else { showStatus(action === "delete" ? "Review deleted." : "Review " + action + "d.", "success"); await loadReviews(); }
+});
+
+$("refreshReviews").addEventListener("click", loadReviews);
+$("refreshGallery").addEventListener("click", loadGallery);
+
+$("uploadForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const file = $("foodImage").files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) { showStatus("Please choose an image file.", "error"); return; }
+  if (file.size > 10 * 1024 * 1024) { showStatus("This image is larger than 10 MB. Please choose a smaller image.", "error"); return; }
+
+  $("uploadBtn").disabled = true;
+  busy(true);
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+  const path = `${Date.now()}-${crypto.randomUUID()}-${safeName}`;
+  const upload = await db.storage.from(BUCKET).upload(path, file, { upsert:false, contentType:file.type });
+  if (upload.error) {
+    busy(false); $("uploadBtn").disabled = false;
+    showStatus("Photo upload failed: " + upload.error.message, "error"); return;
+  }
+
+  const { error } = await db.from("food_gallery").insert({
+    title: $("foodTitle").value.trim(),
+    description: $("foodDescription").value.trim() || null,
+    image_path: path,
+    category: $("foodCategory").value,
+    published: false
+  });
+
+  if (error) {
+    await db.storage.from(BUCKET).remove([path]);
+    busy(false); $("uploadBtn").disabled = false;
+    showStatus("The photo uploaded but its gallery record could not be saved: " + error.message, "error"); return;
+  }
+
+  $("uploadForm").reset();
+  busy(false); $("uploadBtn").disabled = false;
+  showStatus("Photograph uploaded. It is saved as unpublished until you choose to publish it.", "success");
+  await loadGallery();
+});
+
+async function loadGallery() {
+  busy(true);
+  const { data, error } = await db.from("food_gallery").select("*").order("created_at", { ascending:false });
+  busy(false);
+  if (error) { showStatus("Could not load food gallery: " + error.message, "error"); return; }
+  const list = $("galleryList");
+  if (!data.length) { list.innerHTML = '<p class="muted">No food photographs uploaded yet.</p>'; return; }
+  list.innerHTML = data.map(photo => {
+    const { data: urlData } = db.storage.from(BUCKET).getPublicUrl(photo.image_path);
+    return `
+      <article class="item">
+        <img class="photo" src="${escapeHTML(urlData.publicUrl)}" alt="${escapeHTML(photo.title)}">
+        <h3>${escapeHTML(photo.title)}</h3>
+        <p>${escapeHTML(photo.description || "")}</p>
+        <p class="meta">${escapeHTML(photo.category)} · ${photo.published ? "Published" : "Unpublished"}</p>
+        <div class="actions">
+          <button class="btn ${photo.published ? "secondary" : "green"}" data-photo-action="toggle" data-id="${photo.id}" data-published="${photo.published}">
+            ${photo.published ? "Unpublish" : "Publish"}
+          </button>
+          <button class="btn red" data-photo-action="delete" data-id="${photo.id}" data-path="${encodeURIComponent(photo.image_path)}">Remove</button>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+$("galleryList").addEventListener("click", async (event) => {
+  const button = event.target.closest("button[data-photo-action]");
+  if (!button) return;
+  const id = button.dataset.id;
+  const action = button.dataset.photoAction;
+  busy(true);
+  let error = null;
+  if (action === "toggle") {
+    const currentlyPublished = button.dataset.published === "true";
+    const result = await db.from("food_gallery").update({ published: !currentlyPublished }).eq("id", id);
+    error = result.error;
+  } else {
+    if (!confirm("Remove this photograph from the gallery permanently?")) { busy(false); return; }
+    const path = decodeURIComponent(button.dataset.path);
+    const rowDelete = await db.from("food_gallery").delete().eq("id", id);
+    if (rowDelete.error) error = rowDelete.error;
+    else {
+      const fileDelete = await db.storage.from(BUCKET).remove([path]);
+      error = fileDelete.error;
+    }
+  }
+  busy(false);
+  if (error) showStatus("Gallery update failed: " + error.message, "error");
+  else { showStatus(action === "toggle" ? "Gallery publication updated." : "Photograph removed.", "success"); await loadGallery(); }
+});
+
+db.auth.onAuthStateChange((_event, session) => {
+  if (!session) showLogin();
+});
+
+checkAdmin();
+</script>
+</body>
+</html>
